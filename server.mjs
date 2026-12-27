@@ -70,10 +70,10 @@ export function createCompanion({token,execute=defaultExecute,initialProfile='fl
      const after=Number(url.searchParams.get('after')||0);
      return send(200,{cursor:sequence,events:events.filter(e=>e.seq>after&&e.role!==role&&(!e.to||e.to===id))});
     }
-    const files={'/':'dashboard.html','/app.js':'dashboard.js','/style.css':'dashboard.css','/obs-panel.js':'obs-panel.js','/phone-ui.js':'phone-ui.js','/deck-profiles.js':'deck-profiles.js','/spotify-panel.js':'spotify-panel.js'};
+    const files={'/':'dashboard.html','/app.js':'dashboard.js','/i18n.js':'i18n.js','/style.css':'dashboard.css','/obs-panel.js':'obs-panel.js','/phone-ui.js':'phone-ui.js','/deck-profiles.js':'deck-profiles.js','/spotify-panel.js':'spotify-panel.js'};
     if(files[url.pathname]){
      let content=await readFile(path.join(root,'public',files[url.pathname]));
-     if(url.pathname==='/')content=content.toString().replace('href="style.css"',`href="style.css?token=${token}"`).replace('src="app.js"',`src="app.js?token=${token}"`);
+     if(url.pathname==='/')content=content.toString().replace('href="style.css"',`href="style.css?token=${token}"`).replace('src="app.js"',`src="app.js?token=${token}"`).replace('src="i18n.js"',`src="i18n.js?token=${token}"`);
      return send(200,content,url.pathname.endsWith('.js')?'text/javascript':url.pathname.endsWith('.css')?'text/css':'text/html; charset=utf-8');
     }
     return send(404,{error:'Nicht gefunden.'});

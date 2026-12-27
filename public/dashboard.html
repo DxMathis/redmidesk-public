@@ -33,6 +33,7 @@
 <header>
   <a class="brand" href="#" aria-label="RedmiDesk Deck"><span class="brand-mark" aria-hidden="true">R</span>RedmiDesk</a>
   <div class="connection" data-state="waiting" role="status"><span id="led" aria-hidden="true"></span><small id="status">USB wird geprüft …</small></div>
+  <label class="language-switch"><select id="languageSelect" aria-label="Sprache"><option value="de">Deutsch</option><option value="en">English</option></select></label>
 </header>
 <div class="shell">
   <aside>
@@ -56,7 +57,7 @@
       </div>
       <div class="stats">
         <article><small>USB</small><strong id="phoneState">Warte auf Redmi</strong><span id="usbDetails">Android-App wird geprüft …</span></article>
-        <article><small>DISPLAYS</small><strong id="displayCount">Windows-App</strong><span id="displayDetails">Virtueller Bildschirm wird geprüft …</span></article>
+        <article><small>BILDSCHIRME</small><strong id="displayCount">Windows-App</strong><span id="displayDetails">Virtueller Bildschirm wird geprüft …</span></article>
         <article><small>KAMERA</small><strong id="cameraState">Kamera aus</strong><span>Bild über USB</span></article>
       </div>
     </section>
@@ -231,6 +232,7 @@
 </dialog>
 <p id="message" role="status"></p>
 <section id="receiver" hidden><img id="remoteImage" alt=""><p id="receiverStatus">Warte auf die Redmi-Kamera …</p></section>
+<script src="i18n.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

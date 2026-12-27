@@ -1,5 +1,9 @@
 # Install with ChatGPT / Codex
 
+[English](INSTALL_WITH_CHATGPT.md) · [Deutsch](INSTALL_WITH_CHATGPT.de.md)
+
+Choose English or German using the dashboard language selector after connecting.
+
 RedmiDesk is an experimental **source-only** project. A Windows PC and one authorized USB-connected Android device are required; Android API 23+ is the manifest minimum, not a guarantee of working compatibility.
 
 ## Run diagnostics first

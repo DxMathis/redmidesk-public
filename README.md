@@ -1,5 +1,9 @@
 # RedmiDesk – Android companion for Windows
 
+[English](README.md) · [Deutsch](README.de.md) | [Installation (EN)](INSTALL_WITH_CHATGPT.md) · [Installation (DE)](INSTALL_WITH_CHATGPT.de.md)
+
+**Bilingual source preview:** German and English interface, automatically chosen from the system/browser language. Use the dashboard header selector to switch languages; the page reloads and remembers your choice on each device. Stop any active camera stream before switching. The native Android connection screen follows the phone system language. APK 0.5 builds successfully, but the language update has not yet been physically tested on the reference phone.
+
 Experimental source preview. RedmiDesk can use an Android phone as a USB-connected companion screen, extra Windows display (with a separately installed virtual display driver), and optional camera for OBS. The name is not a manufacturer restriction.
 
 ## Compatibility
@@ -16,7 +20,7 @@ Experimental source preview. RedmiDesk can use an Android phone as a USB-connect
 1. Install Node 22+ and official Android Platform Tools (https://developer.android.com/tools/releases/platform-tools). Place them on PATH, set ADB_PATH to the full adb.exe path, or put them in the excluded local tools/platform-tools directory.
 2. Run `npm test` (includes server, framing, stream and device selection tests).
 3. Build companion APK with `Build-Apk.ps1` using JDK 17+ and Android SDK platform API 35 / build-tools 35.0.0. The build script accepts JAVA_HOME and ANDROID_SDK_ROOT/ANDROID_HOME; it generates a local development signing key when none exists. Keep keys local; uninstalling a differently signed APK may erase its settings, so do not do so automatically.
-4. To launch the source dashboard, run `node server.mjs`, and open the PC URL from the generated ignored state/links.json file privately. For the Electron source, use an explicitly installed Electron runtime with `electron desktop` from the repository root; the desktop source is included so it can be packaged separately. On the reference workstation, an isolated APK build succeeded and its signature verified. The ten source tests pass. No other physical device has been tested. The C# helpers still need a Windows build, and the complete packaged app/extra-monitor build has **not** been verified from a fresh checkout. No bundled third-party executable is required in the repository.
+4. To launch the source dashboard, run `node server.mjs`, and open the PC URL from the generated ignored state/links.json file privately. For the Electron source, use an explicitly installed Electron runtime with `electron desktop` from the repository root; the desktop source is included so it can be packaged separately. On the reference workstation, an isolated APK build succeeded and its signature verified. The source tests pass. No other physical device has been tested. The C# helpers still need a Windows build, and the complete packaged app/extra-monitor build has **not** been verified from a fresh checkout. No bundled third-party executable is required in the repository.
 5. Connect a phone with an actual USB data cable, unlock it, enable Developer options/USB debugging and approve the computer prompt. Install your built APK using normal Android permission prompts. Never bypass these prompts.
 6. Start the desktop source after dependencies are installed. For multiple devices, disconnect all other phones or set REDMIDESK_ANDROID_SERIAL to the desired local adb serial (do not share serials). The app only connects to an explicitly authorized USB device. USB debugging can be turned off after use.
 

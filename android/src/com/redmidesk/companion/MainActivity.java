@@ -40,10 +40,11 @@ public class MainActivity extends Activity {
   else if("retry".equals(uri.getHost())&&connectionUrl!=null){retries.removeCallbacks(retry);waiting=false;web.loadUrl(connectionUrl);}
   return true;
  }
+ private boolean german(){return "de".equals(java.util.Locale.getDefault().getLanguage());}
  private void waitForConnection(){
   if(connectionUrl==null || web==null)return;
   waiting=true;
-  web.loadDataWithBaseURL(null,"<html lang='de'><meta name='viewport' content='width=device-width,initial-scale=1'><body style='background:#0d1220;color:white;font:18px sans-serif;padding:24px'><h2>Warte auf RedmiDesk</h2><p>USB-Kabel und USB-Debugging pruefen. Starte RedmiDesk am PC. Die App versucht automatisch, sich wieder zu verbinden.</p><a style='color:#9edbff' href='redmidesk://retry'>Neu verbinden</a> &nbsp; <a style='color:#9edbff' href='redmidesk://rotate'>Bildschirm drehen</a></body></html>","text/html","UTF-8",null);
+  web.loadDataWithBaseURL(null,german()?"<html lang='de'><meta name='viewport' content='width=device-width,initial-scale=1'><body style='background:#0d1220;color:white;font:18px sans-serif;padding:24px'><h2>Warte auf RedmiDesk</h2><p>USB-Kabel und USB-Debugging pruefen. Starte RedmiDesk am PC. Die App versucht automatisch, sich wieder zu verbinden.</p><a style='color:#9edbff' href='redmidesk://retry'>Neu verbinden</a> &nbsp; <a style='color:#9edbff' href='redmidesk://rotate'>Bildschirm drehen</a></body></html>":"<html lang='en'><meta name='viewport' content='width=device-width,initial-scale=1'><body style='background:#0d1220;color:white;font:18px sans-serif;padding:24px'><h2>Waiting for RedmiDesk</h2><p>Check USB cable and USB debugging. Start RedmiDesk on the PC. The app will try to reconnect automatically.</p><a style='color:#9edbff' href='redmidesk://retry'>Reconnect</a> &nbsp; <a style='color:#9edbff' href='redmidesk://rotate'>Rotate display</a></body></html>","text/html","UTF-8",null);
   retries.removeCallbacks(retry);
   if(visible)retries.postDelayed(retry,3000);
  }
@@ -92,7 +93,7 @@ public class MainActivity extends Activity {
     getPreferences(MODE_PRIVATE).edit().putString("url",safe).apply();retries.removeCallbacks(retry);connectionUrl=safe;waiting=false;web.loadUrl(safe);return;
    }
   }
-  web.loadData("<body style='background:#0d1220;color:white;font-family:sans-serif;padding:24px'><h1>RedmiDesk</h1><p>Handy per USB verbinden und am PC RedmiDesk starten. Der PC richtet die Verbindung ein.</p><a style='color:#9edbff' href='redmidesk://rotate'>Bildschirm drehen</a></body>","text/html","UTF-8");
+  web.loadData(german()?"<body style='background:#0d1220;color:white;font-family:sans-serif;padding:24px'><h1>RedmiDesk</h1><p>Handy per USB verbinden und am PC RedmiDesk starten. Der PC richtet die Verbindung ein.</p><a style='color:#9edbff' href='redmidesk://rotate'>Bildschirm drehen</a></body>":"<body style='background:#0d1220;color:white;font-family:sans-serif;padding:24px'><h1>RedmiDesk</h1><p>Connect the phone via USB and start RedmiDesk on the PC. The PC sets up the connection.</p><a style='color:#9edbff' href='redmidesk://rotate'>Rotate display</a></body>","text/html","UTF-8");
  }
  @Override protected void onNewIntent(Intent intent){super.onNewIntent(intent);setIntent(intent);open(intent);}
  @Override public void onRequestPermissionsResult(int code,String[] permissions,int[] results){

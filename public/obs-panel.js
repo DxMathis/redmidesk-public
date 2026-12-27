@@ -1,3 +1,4 @@
+const t=window.redmiI18n.t;
 export function installOBS({api,tell,tab,mode,setStatus}) {
  const nav=document.querySelector('nav');
  const button=document.createElement('button');
@@ -40,6 +41,7 @@ export function installOBS({api,tell,tab,mode,setStatus}) {
     <p class="hint" id="obsState">Warte auf OBS am PC …</p>
    </article>
   </div>`;
+  window.redmiI18n.markup(panel);
  document.querySelector('main').insertBefore(panel,document.getElementById('appVersion'));
 
  const $=id=>document.getElementById(id);
@@ -49,7 +51,7 @@ export function installOBS({api,tell,tab,mode,setStatus}) {
  controls.forEach(id=>{$(id).disabled=true;});
 
  function showDisconnected(message) {
-  setStatus($('obsConnection'),'OBS nicht verbunden','error');
+  setStatus($('obsConnection'),t('OBS nicht verbunden'),'error');
   $('obsState').textContent=message;
   $('obsOpen').hidden=false;
   controls.forEach(id=>{$(id).disabled=true;});
@@ -61,8 +63,8 @@ export function installOBS({api,tell,tab,mode,setStatus}) {
   try {
    const state=await api('obs/status');
    if(busy)return;
-   if(!state.connected){showDisconnected('Öffne OBS am PC, um Szenen und Aufnahme zu steuern.');return;}
-   setStatus($('obsConnection'),'OBS verbunden','live');
+   if(!state.connected){showDisconnected(t('Öffne OBS am PC, um Szenen und Aufnahme zu steuern.'));return;}
+   setStatus($('obsConnection'),t('OBS verbunden'),'live');
    $('obsOpen').hidden=true;
    controls.forEach(id=>{$(id).disabled=false;});
    $('obsShowCamera').disabled=!state.scenes.includes(cameraScene);
@@ -73,11 +75,11 @@ export function installOBS({api,tell,tab,mode,setStatus}) {
     $('obsScenes').value=state.scenes.includes(current)?current:state.scene;
     lastScenes=scenes;
    }
-   $('obsRecord').textContent=state.recording?'Aufnahme stoppen':'Aufnahme starten';
+   $('obsRecord').textContent=state.recording?t('Aufnahme stoppen'):t('Aufnahme starten');
    $('obsRecord').setAttribute('aria-pressed',String(state.recording));
-   $('obsVirtual').textContent=state.virtualCamera?'Virtuelle Kamera stoppen':'Virtuelle Kamera starten';
+   $('obsVirtual').textContent=state.virtualCamera?t('Virtuelle Kamera stoppen'):t('Virtuelle Kamera starten');
    $('obsVirtual').setAttribute('aria-pressed',String(state.virtualCamera));
-   $('obsState').textContent='Aktiv: '+state.scene+(state.recording?' · Aufnahme läuft':'')+(state.virtualCamera?' · Virtuelle Kamera an':'');
+   $('obsState').textContent=t('Aktiv: ')+state.scene+(state.recording?t(' · Aufnahme läuft'):'')+(state.virtualCamera?t(' · Virtuelle Kamera an'):'');
   }catch(error){if(!busy)showDisconnected(error.message);}
   finally{refreshing=false;}
  }
@@ -85,7 +87,7 @@ export function installOBS({api,tell,tab,mode,setStatus}) {
   if(busy)return;
   busy=true;
   panel.setAttribute('aria-busy','true');
-  try{await work();tell('OBS-Befehl ausgeführt.');}
+  try{await work();tell(t('OBS-Befehl ausgeführt.'));}
   catch(error){tell(error.message,'error');}
   finally{busy=false;panel.removeAttribute('aria-busy');refresh();}
  }
@@ -99,8 +101,8 @@ export function installOBS({api,tell,tab,mode,setStatus}) {
   $('obsPhoneCameraOn').onclick=()=>{tab('camera');$('cameraStart').click();};
   $('obsPhoneCameraOff').onclick=()=>window.stopCamera();
  }else{
-  $('obsPhoneCameraOn').onclick=()=>api('phone-command',{tab:'camera',camera:'start'}).then(()=>tell('Kamera am Redmi angefordert.')).catch(error=>tell(error.message,'error'));
-  $('obsPhoneCameraOff').onclick=()=>api('phone-command',{tab:'camera',camera:'stop'}).then(()=>tell('Kamera aus am Redmi angefordert.')).catch(error=>tell(error.message,'error'));
+  $('obsPhoneCameraOn').onclick=()=>api('phone-command',{tab:'camera',camera:'start'}).then(()=>tell(t('Kamera am Redmi angefordert.'))).catch(error=>tell(error.message,'error'));
+  $('obsPhoneCameraOff').onclick=()=>api('phone-command',{tab:'camera',camera:'stop'}).then(()=>tell(t('Kamera aus am Redmi angefordert.'))).catch(error=>tell(error.message,'error'));
  }
  setInterval(()=>{if(!panel.hidden)refresh();},2000);
  button.addEventListener('click',refresh);

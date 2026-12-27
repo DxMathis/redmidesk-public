@@ -1,3 +1,4 @@
+const t=window.redmiI18n.t;
 export function installSpotify({api,tell,tab,setStatus}) {
  const $=id=>document.getElementById(id);
  const select=$('spotifyPlaylist'),list=$('spotifySongs'),tracks=$('spotifyTracks'),more=$('spotifyMore');
@@ -8,17 +9,17 @@ export function installSpotify({api,tell,tab,setStatus}) {
  function showPlayback(next) {
   if(state.connected&&!next.connected)libraryLoaded=false;
   state=next;
-  setStatus($('spotifyConnection'),state.connected?'Spotify am PC':'Spotify fehlt',state.connected?'live':'waiting');
-  $('spotifyTitle').textContent=state.title||(state.connected?'Kein Titel ausgewählt':'Spotify am PC öffnen');
+  setStatus($('spotifyConnection'),state.connected?t('Spotify am PC'):t('Spotify fehlt'),state.connected?'live':'waiting');
+  $('spotifyTitle').textContent=state.title||(state.connected?t('Kein Titel ausgewählt'):t('Spotify am PC öffnen'));
   $('spotifyArtist').textContent=state.artist||'';
   const shortcut=$('deckNowPlaying');
   shortcut.querySelector('span').textContent=state.title||'Spotify';
   shortcut.title=state.title?[state.title,state.artist].filter(Boolean).join(' · '):'Spotify';
-  shortcut.setAttribute('aria-label','Spotify öffnen'+(state.title?' · '+state.title:''));
+  shortcut.setAttribute('aria-label',t('Spotify öffnen')+(state.title?' · '+state.title:''));
   controls.forEach(button=>{button.disabled=!state.connected||busy;});
   document.querySelector('[data-spotify-player="toggle"]').textContent=state.playing?'Pause':'Play';
   $('spotifyOpen').hidden=state.connected;
-  $('spotifyHint').textContent=state.error||'Die Musik läuft in Spotify auf dem PC.';
+  $('spotifyHint').textContent=t(state.error)||t('Die Musik läuft in Spotify auf dem PC.');
   for(const button of tracks.querySelectorAll('button')){
    const current=button.dataset.title===state.title&&button.dataset.artist===state.artist;
    if(current)button.setAttribute('aria-current','true');
@@ -55,14 +56,14 @@ export function installSpotify({api,tell,tab,setStatus}) {
   await work(async()=>{
    libraryLoaded=true;
    const result=await api('spotify/library');
-   select.replaceChildren(new Option('Playlist wählen',''),...result.playlists.map(item=>new Option(item.name,item.key)));
+   select.replaceChildren(new Option(t('Playlist wählen'),''),...result.playlists.map(item=>new Option(item.name,item.key)));
    select.value=playlist;
    if(!select.value){
     playlist='';
     tracks.replaceChildren();
     rows=new Map();
     more.hidden=true;
-    $('spotifyListStatus').textContent=result.playlists.length?'Wähle eine Playlist.':'Öffne deine Bibliothek in Spotify und aktualisiere die Liste.';
+    $('spotifyListStatus').textContent=result.playlists.length?t('Wähle eine Playlist.'):t('Öffne deine Bibliothek in Spotify und aktualisiere die Liste.');
    }
   });
  }
@@ -88,7 +89,7 @@ export function installSpotify({api,tell,tab,setStatus}) {
    additions.append(item);
   }
   tracks.append(additions);
-  $('spotifyListStatus').textContent=rows.size?'':result.hasMore?'Lade weitere Titel …':'Keine abspielbaren Titel gefunden.';
+  $('spotifyListStatus').textContent=rows.size?'':result.hasMore?t('Lade weitere Titel …'):t('Keine abspielbaren Titel gefunden.');
   more.hidden=!result.hasMore;
   showPlayback(state);
  }
@@ -98,7 +99,7 @@ export function installSpotify({api,tell,tab,setStatus}) {
   rows=new Map();
   more.hidden=true;
   list.scrollTop=0;
-  $('spotifyListStatus').textContent=playlist?'Titel werden geladen …':'Wähle eine Playlist.';
+  $('spotifyListStatus').textContent=playlist?t('Titel werden geladen …'):t('Wähle eine Playlist.');
   if(playlist)addTracks(await api('spotify/control',{command:'tracks',playlist}));
  });
   more.onclick=()=>work(async()=>addTracks(await api('spotify/control',{command:'more',playlist,position})));

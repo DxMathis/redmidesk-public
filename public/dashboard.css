@@ -326,3 +326,8 @@ body.phone { --header-height: 34px; }
   #pcIntro .section-title { flex-wrap: wrap; }
   .stats { grid-template-columns: 1fr; }
 }
+
+/* Compact, accessible language selector. */
+.language-switch{display:flex;align-items:center;margin-left:8px;flex-shrink:0}.language-switch select{min-width:76px;padding:5px 8px;font-size:12px;max-width:108px}.receiving .language-switch{display:none}
+
+.phone .language-switch select{height:27px;min-height:0;padding:2px 6px;font-size:11px}.phone .connection{min-width:0}.phone .connection small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}

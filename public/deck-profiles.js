@@ -1,3 +1,4 @@
+const t=window.redmiI18n.t;
 const storageKey='redmiDesk.deckProfiles';
 const defaults={
  favorites:['play','discord-mute','tab:spotify','tab:monitor'],
@@ -5,14 +6,14 @@ const defaults={
  streaming:['tab:obs','tab:camera','tab:monitor','tab:spotify','discord-mute','discord-deafen']
 };
 const actionLabels={
- 'discord-mute':'Discord-Mikrofon','discord-deafen':'Discord-Ton','open-obs':'OBS öffnen',
- 'open-spotify':'Spotify am PC öffnen','open-discord':'Discord öffnen'
+ 'discord-mute':t('Discord-Mikrofon'),'discord-deafen':t('Discord-Ton'),'open-obs':t('OBS öffnen'),
+ 'open-spotify':t('Spotify am PC öffnen'),'open-discord':t('Discord öffnen')
 };
 const shortcuts={
- 'tab:spotify':['Spotify-Titel','music','media'],
- 'tab:monitor':['Extra-Monitor','monitor',''],
- 'tab:obs':['OBS-Regie','obs','studio'],
- 'tab:camera':['Studio-Kamera','camera','studio']
+ 'tab:spotify':[t('Spotify-Titel'),'music','media'],
+ 'tab:monitor':[t('Extra-Monitor'),'monitor',''],
+ 'tab:obs':[t('OBS-Regie'),'obs','studio'],
+ 'tab:camera':[t('Studio-Kamera'),'camera','studio']
 };
 const maxSlots=8;
 
@@ -56,7 +57,7 @@ export function installProfiles({tab}) {
   if(!buttons.length){
    const prompt=document.createElement('p');
    prompt.className='hint';
-   prompt.textContent='Wähle unter „Bearbeiten“ deine Schnellaktionen.';
+   prompt.textContent=t('Wähle unter „Bearbeiten“ deine Schnellaktionen.');
    $('profileDeck').append(prompt);
   }
  }
@@ -64,7 +65,7 @@ export function installProfiles({tab}) {
  let draft;
  $('editProfile').onclick=()=>{
   draft=new Set(layouts[select.value]);
-  $('profileEditorTitle').textContent=select.selectedOptions[0].textContent+' bearbeiten';
+  $('profileEditorTitle').textContent=window.redmiI18n.lang==='en'?'Edit '+select.selectedOptions[0].textContent:select.selectedOptions[0].textContent+' bearbeiten';
   choices.replaceChildren(...Array.from(catalogue,([id,item])=>{
    const label=document.createElement('label'),checkbox=document.createElement('input');
    checkbox.type='checkbox';
@@ -81,7 +82,7 @@ export function installProfiles({tab}) {
   editor.showModal();
  };
  function updateCount(){
-  $('profileCount').textContent=draft.size+' von '+maxSlots+' Tasten · Reihenfolge deiner Auswahl';
+  $('profileCount').textContent=draft.size+t(' von ')+maxSlots+t(' Tasten · Reihenfolge deiner Auswahl');
   for(const checkbox of choices.querySelectorAll('input'))checkbox.disabled=!checkbox.checked&&draft.size>=maxSlots;
  }
  editor.addEventListener('close',()=>{
