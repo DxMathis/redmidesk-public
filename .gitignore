@@ -1,0 +1,26 @@
+# Local state and secrets
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+state/
+*.log
+# Build output and bundled dependencies
+node_modules/
+build/
+dist/
+runtime/
+vendor/
+tools/
+*.exe
+*.apk
+*.msi
+*.zip
+# Local captures
+compact-camera.png
+compact-deck.png
+compact-monitor.png
+phone-check.png
+phone-final.png

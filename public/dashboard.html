@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>RedmiDesk</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="icon-deck" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+  <symbol id="icon-camera" viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+  <symbol id="icon-monitor" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M12 17v4m-5 0h10"/></symbol>
+  <symbol id="icon-tools" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18m-13 4 2 2-2 2m5 0h4"/></symbol>
+  <symbol id="icon-focus" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2m-5-13h6"/></symbol>
+  <symbol id="icon-obs" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="12" cy="12" r="4"/><path d="M6 7h.01"/></symbol>
+  <symbol id="icon-play" viewBox="0 0 24 24"><path d="M4 5v14l9-7z" fill="currentColor" stroke="none"/><path d="M16 6v12m4-12v12"/></symbol>
+  <symbol id="icon-previous" viewBox="0 0 24 24"><path d="M6 5v14m12-13-9 6 9 6z"/></symbol>
+  <symbol id="icon-next" viewBox="0 0 24 24"><path d="M18 5v14M6 6l9 6-9 6z"/></symbol>
+  <symbol id="icon-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="icon-plus" viewBox="0 0 24 24"><path d="M5 12h14m-7-7v14"/></symbol>
+  <symbol id="icon-speaker" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zm13-1a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+  <symbol id="icon-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2m-7 9v3m-3 0h6"/></symbol>
+  <symbol id="icon-headphones" viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="4" y="13" width="5" height="7" rx="2"/><rect x="15" y="13" width="5" height="7" rx="2"/></symbol>
+  <symbol id="icon-music" viewBox="0 0 24 24"><path d="M5 8c5-2 10-1 14 1M6 12c4-1 8-.5 12 1m-11 3c3-.6 6-.2 9 1"/></symbol>
+  <symbol id="icon-chat" viewBox="0 0 24 24"><path d="M4 5h16v12H9l-5 4zM8 11h.01m4 0h.01m4 0h.01"/></symbol>
+  <symbol id="icon-calculator" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 8h8m-8 4h2m4 0h2m-8 4h2m4 0h2"/></symbol>
+  <symbol id="icon-folder" viewBox="0 0 24 24"><path d="M3 6h7l2 3h9v10H3z"/></symbol>
+  <symbol id="icon-windows" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V3H3v13h2"/></symbol>
+  <symbol id="icon-crop" viewBox="0 0 24 24"><path d="M7 3v14h14M3 7h14v14"/></symbol>
+  <symbol id="icon-expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></symbol>
+</svg>
+<header>
+  <a class="brand" href="#" aria-label="RedmiDesk Deck"><span class="brand-mark" aria-hidden="true">R</span>RedmiDesk</a>
+  <div class="connection" data-state="waiting" role="status"><span id="led" aria-hidden="true"></span><small id="status">USB wird geprüft …</small></div>
+</header>
+<div class="shell">
+  <aside>
+    <nav aria-label="RedmiDesk-Ansichten">
+      <button data-tab="deck" class="selected" aria-current="page"><svg aria-hidden="true"><use href="#icon-deck"/></svg><span>Deck</span></button>
+      <button data-tab="spotify"><svg aria-hidden="true"><use href="#icon-music"/></svg><span>Spotify</span></button>
+      <button data-tab="camera"><svg aria-hidden="true"><use href="#icon-camera"/></svg><span>Kamera</span></button>
+      <button data-tab="monitor"><svg aria-hidden="true"><use href="#icon-monitor"/></svg><span>Display</span></button>
+      <button data-tab="tools"><svg aria-hidden="true"><use href="#icon-tools"/></svg><span>Apps</span></button>
+      <button data-tab="focus"><svg aria-hidden="true"><use href="#icon-focus"/></svg><span>Fokus</span></button>
+    </nav>
+  </aside>
+  <main>
+    <section id="pcIntro" aria-label="Windows-Übersicht" hidden>
+      <div class="section-title">
+        <h1>Arbeitsplatz</h1>
+        <div class="toolbar">
+          <button id="reconnect" class="primary">Handy verbinden</button>
+          <button data-action="open-obs">OBS öffnen</button>
+        </div>
+      </div>
+      <div class="stats">
+        <article><small>USB</small><strong id="phoneState">Warte auf Redmi</strong><span id="usbDetails">Android-App wird geprüft …</span></article>
+        <article><small>DISPLAYS</small><strong id="displayCount">Windows-App</strong><span id="displayDetails">Virtueller Bildschirm wird geprüft …</span></article>
+        <article><small>KAMERA</small><strong id="cameraState">Kamera aus</strong><span>Bild über USB</span></article>
+      </div>
+    </section>
+    <section id="deck" class="panel">
+      <div class="section-title deck-heading">
+        <h2>Control Deck</h2>
+        <button id="deckNowPlaying" class="song-shortcut" aria-label="Spotify öffnen"><svg aria-hidden="true"><use href="#icon-music"/></svg><span>Spotify</span></button>
+        <div class="toolbar" id="profileToolbar" hidden>
+          <select id="deckProfile" aria-label="Deck-Profil">
+            <option value="standard">Standard</option>
+            <option value="favorites">Favoriten</option>
+            <option value="gaming">Gaming</option>
+            <option value="streaming">Streaming</option>
+          </select>
+          <button id="editProfile" hidden>Bearbeiten</button>
+        </div>
+      </div>
+      <div id="standardDeck" class="deck-groups">
+        <section class="deck-group media" aria-labelledby="mediaTitle">
+          <h3 id="mediaTitle">Wiedergabe</h3>
+          <div class="deck-grid">
+            <button class="tile wide accent" data-action="play"><svg aria-hidden="true"><use href="#icon-play"/></svg><strong>Play / Pause</strong></button>
+            <button class="tile" data-action="previous" aria-label="Vorheriger Titel"><svg aria-hidden="true"><use href="#icon-previous"/></svg><strong>Zurück</strong></button>
+            <button class="tile" data-action="next" aria-label="Nächster Titel"><svg aria-hidden="true"><use href="#icon-next"/></svg><strong>Weiter</strong></button>
+          </div>
+        </section>
+        <section class="deck-group volume" aria-labelledby="volumeTitle">
+          <h3 id="volumeTitle">PC-Lautstärke</h3>
+          <div class="deck-grid">
+            <button class="tile" data-action="volume-down"><svg aria-hidden="true"><use href="#icon-minus"/></svg><strong>Leiser</strong></button>
+            <button class="tile" data-action="volume-up"><svg aria-hidden="true"><use href="#icon-plus"/></svg><strong>Lauter</strong></button>
+            <button class="tile wide" data-action="volume-mute"><svg aria-hidden="true"><use href="#icon-speaker"/></svg><strong>Ton an / aus</strong></button>
+          </div>
+        </section>
+        <section class="deck-group voice" aria-labelledby="discordTitle">
+          <h3 id="discordTitle">Discord</h3>
+          <div class="deck-grid">
+            <button class="tile wide" data-action="discord-mute"><svg aria-hidden="true"><use href="#icon-mic"/></svg><strong>Mikrofon</strong></button>
+            <button class="tile wide" data-action="discord-deafen"><svg aria-hidden="true"><use href="#icon-headphones"/></svg><strong>Discord-Ton</strong></button>
+          </div>
+        </section>
+      </div>
+      <div id="profileDeck" class="deck-grid app-grid" hidden></div>
+      <details class="details" id="deckHelp"><summary>Discord-Bedienung</summary><p>Öffne Discord am PC und schließe seine Einstellungen. RedmiDesk prüft nach jedem Umschalten den Zustand und kehrt zum vorherigen Fenster zurück.</p></details>
+    </section>
+    <section id="spotify" class="panel" hidden>
+      <div class="section-title"><h2>Spotify</h2><span id="spotifyConnection" class="pill" data-state="waiting">Spotify wird geprüft …</span></div>
+      <div class="spotify-layout">
+        <article class="card spotify-player">
+          <h3>Aktueller Titel</h3>
+          <p><strong id="spotifyTitle">Spotify am PC öffnen</strong><span id="spotifyArtist"></span></p>
+          <div class="toolbar">
+            <button data-spotify-player="previous" aria-label="Vorheriger Spotify-Titel" disabled><svg aria-hidden="true"><use href="#icon-previous"/></svg></button>
+            <button data-spotify-player="toggle" class="primary" disabled>Play</button>
+            <button data-spotify-player="next" aria-label="Nächster Spotify-Titel" disabled><svg aria-hidden="true"><use href="#icon-next"/></svg></button>
+          </div>
+          <button data-action="open-spotify" id="spotifyOpen">Spotify am PC öffnen</button>
+          <p id="spotifyHint" class="hint">Die Musik läuft in Spotify auf dem PC.</p>
+        </article>
+        <article class="card spotify-library">
+          <div class="toolbar">
+            <select id="spotifyPlaylist" aria-label="Spotify-Playlist" disabled><option value="">Playlist wählen</option></select>
+            <button id="spotifyReload" aria-label="Spotify-Playlists aktualisieren" title="Playlists aktualisieren">↻</button>
+          </div>
+          <div id="spotifySongs" class="spotify-songs" tabindex="0" aria-label="Titel in der Playlist">
+            <p id="spotifyListStatus" class="hint" role="status">Wähle eine Playlist.</p>
+            <ol id="spotifyTracks"></ol>
+            <button id="spotifyMore" hidden>Weitere Titel laden</button>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section id="camera" class="panel" hidden>
+      <div class="section-title"><h2>Studio-Kamera</h2><span class="pill" id="cameraBadge" data-state="idle">Kamera aus</span></div>
+      <div id="phoneCamera" class="card">
+        <div class="camera-controls">
+          <label>Kamera<select id="facing">
+            <option value="user">Vorne · Facecam</option>
+            <option value="environment">Hinten · Detailkamera</option>
+          </select></label>
+          <label>Qualität<select id="quality">
+            <option value="balanced">Flüssig · 640 × 480</option>
+            <option value="sharp">Scharf · 1280 × 720</option>
+          </select></label>
+        </div>
+        <div class="toolbar">
+          <button id="cameraStart" class="primary">Kamera starten</button>
+          <button id="cameraStop" disabled>Kamera aus</button>
+        </div>
+        <p id="cameraStatus" class="hint">Bildübertragung ohne Mikrofon.</p>
+      </div>
+      <details id="cameraPreview" class="details">
+        <summary>Vorschau am Handy</summary>
+        <div class="viewfinder"><video id="localVideo" autoplay muted playsinline></video></div>
+      </details>
+      <details class="details">
+        <summary>OBS einsetzen</summary>
+        <p>Öffne den Tab „OBS“ und wähle die Facecam-Szene. Für eine eigene Szene kannst du diesen Link als Browser-Quelle mit 1280 × 720 einfügen.</p>
+        <div class="copy-row"><input id="obsLink" readonly aria-label="OBS-Browser-URL"><button id="copy">Kopieren</button></div>
+      </details>
+    </section>
+    <section id="monitor" class="panel" hidden>
+      <div class="section-title"><h2>Extra-Monitor</h2><span id="monitorStatus" class="pill" data-state="waiting" role="status">Display wird geprüft …</span></div>
+      <div class="monitor-layout">
+        <div class="monitor-intro card">
+          <h3>Windows erweitern</h3>
+          <p>Zieh ein Fenster auf den Extra-Monitor oder verschiebe es mit <kbd>Win</kbd> + <kbd>Umschalt</kbd> + <kbd>←</kbd>/<kbd>→</kbd>.</p>
+          <div class="toolbar">
+            <button id="monitorStart">Monitor verbinden</button>
+            <button id="monitorFullscreen" class="primary" disabled><svg aria-hidden="true"><use href="#icon-expand"/></svg>Vollbild</button>
+            <button id="monitorStop" disabled>Bild pausieren</button>
+          </div>
+          <label>Monitorprofil
+            <select id="monitorProfile" disabled>
+              <option value="fluid">Flüssig · bis 30 FPS</option>
+              <option value="sharp">Scharf · bis 24 FPS</option>
+            </select>
+          </label>
+          <p id="monitorMetrics" class="hint">Bildrate und Datenrate erscheinen bei laufender Übertragung.</p>
+          <details class="details"><summary>Übertragung</summary><p>RedmiDesk zeigt den virtuellen Bildschirm über USB. Beim Pausieren bleibt der Bildschirm in Windows verfügbar.</p></details>
+        </div>
+        <div class="monitor-stage">
+          <img id="monitorImage" alt="Zusätzlicher Windows-Bildschirm" hidden>
+          <div id="monitorPlaceholder"><svg aria-hidden="true"><use href="#icon-monitor"/></svg><span>Kein Monitorbild</span></div>
+        </div>
+      </div>
+    </section>
+    <section id="tools" class="panel" hidden>
+      <div class="section-title"><h2>Windows &amp; Apps</h2></div>
+      <div class="deck-grid app-grid">
+        <button class="tile media" data-action="open-spotify"><svg aria-hidden="true"><use href="#icon-music"/></svg><strong>Spotify</strong></button>
+        <button class="tile voice" data-action="open-discord"><svg aria-hidden="true"><use href="#icon-chat"/></svg><strong>Discord</strong></button>
+        <button class="tile studio" data-action="open-obs"><svg aria-hidden="true"><use href="#icon-obs"/></svg><strong>OBS Studio</strong></button>
+        <button class="tile" data-action="calculator"><svg aria-hidden="true"><use href="#icon-calculator"/></svg><strong>Rechner</strong></button>
+        <button class="tile" data-action="explorer"><svg aria-hidden="true"><use href="#icon-folder"/></svg><strong>Explorer</strong></button>
+        <button class="tile" data-action="show-desktop"><svg aria-hidden="true"><use href="#icon-monitor"/></svg><strong>Desktop zeigen</strong></button>
+        <button class="tile" data-action="task-view"><svg aria-hidden="true"><use href="#icon-windows"/></svg><strong>Task-Übersicht</strong></button>
+        <button class="tile" data-action="screenshot"><svg aria-hidden="true"><use href="#icon-crop"/></svg><strong>Bildschirmfoto</strong></button>
+      </div>
+    </section>
+    <section id="focus" class="panel" hidden>
+      <div class="section-title"><h2>Fokus &amp; Notizen</h2></div>
+      <div class="focus-layout">
+        <article class="card timer">
+          <h3>Timer</h3>
+          <strong id="timerDisplay">25:00</strong>
+          <div class="timer-presets">
+            <button data-minutes="25">25 min</button>
+            <button data-minutes="5">5 min</button>
+            <button data-minutes="50">50 min</button>
+          </div>
+          <div class="toolbar"><button id="timerStart" class="primary">Starten</button><button id="timerReset">Zurücksetzen</button></div>
+        </article>
+        <article class="card">
+          <h3><label for="notes">Notizen</label></h3>
+          <textarea id="notes" placeholder="Ideen, Stream-Notizen, nächste Schritte …"></textarea>
+          <small id="notesStatus">Auf diesem Gerät gespeichert.</small>
+        </article>
+      </div>
+    </section>
+    <footer id="appVersion">RedmiDesk für Windows</footer>
+  </main>
+</div>
+<button id="monitorFullExit" aria-label="Vollbild beenden" title="Vollbild beenden">×</button>
+<dialog id="profileEditor" aria-labelledby="profileEditorTitle">
+  <form method="dialog">
+    <h2 id="profileEditorTitle">Deck bearbeiten</h2>
+    <p id="profileCount" class="hint" role="status"></p>
+    <div id="profileChoices"></div>
+    <div class="toolbar"><button value="cancel">Abbrechen</button><button value="save" class="primary">Speichern</button></div>
+  </form>
+</dialog>
+<p id="message" role="status"></p>
+<section id="receiver" hidden><img id="remoteImage" alt=""><p id="receiverStatus">Warte auf die Redmi-Kamera …</p></section>
+<script src="app.js"></script>
+</body>
+</html>
